@@ -1,63 +1,85 @@
-<p align="center">
-  <img src="https://i.pinimg.com/originals/54/19/02/541902f716f7edd427cfa5a9e1230be6.png">  
-</p>
+# Paragraf.ai
 
-<h1 align="center">WordlistPasswordGenerator - OnlineHacking</h1>
-<p align="center">
-  Python wordlist generator 
-</p>
+**KI-gestützte Rechtsberatung für Deutschland**
 
-### MAINTAINERS
-* **SUMAN MONDAL**| 
-Twitter: <a href="https://twitter.com/suman333mondal">@suman333mondal</a>
-Github: <a href="https://github.com/OnlineHacking">@AdminOnlineHacking</a>
-Telegram: <a href="https://t.me/OnlineHacking">@OnlineHacking</a>
+RAG-basierte Rechtsplattform mit Claude Opus 4 — das gesamte deutsche Bundesrecht als Wissensbasis.
 
+## Stack
 
-### PREREQUISITES
+- **Frontend**: Next.js 15 + Tailwind CSS (Impeccable design system)
+- **LLM**: Claude Opus 4 via Anthropic API
+- **RAG**: Voyage-3 Embeddings + Pinecone Vector DB
+- **Auth**: Clerk
+- **Billing**: Stripe
+- **Database**: Supabase (PostgreSQL)
 
-* python 3.x 
+## Rechtsgebiete (RAG-Wissensbasis)
 
-### TESTED ON
-* **Kali Linux - Rolling Edition**
+| Gesetz | Beschreibung |
+|--------|-------------|
+| BGB | Bürgerliches Gesetzbuch (2.385 §§) |
+| EStG | Einkommensteuergesetz |
+| UStG | Umsatzsteuergesetz |
+| GewStG | Gewerbesteuergesetz |
+| AO | Abgabenordnung |
+| VwVfG | Verwaltungsverfahrensgesetz |
+| VwGO | Verwaltungsgerichtsordnung |
 
-* **Termux - 0.101**
-
-* **Ubuntu - 16.04.3 LTS**
-
-### CLONE
-```
-apt install git
-apt install python3
-git clone https://github.com/OnlineHacking/WordlistPasswordGenerator
-```
-
-### RUNNING
-```
-cd WordlistPasswordGenerator
-
-chmod +x *
-```
-**Interface**
+## Architektur
 
 ```
-python3 OnlineHackingPassswdList.py
+Query → Embedding (Voyage-3) → Similarity Search (Pinecone) → Context Assembly → Claude Opus 4 → Response
 ```
 
-### SCREENSHOT
-![Shot]()
+**B2B** (Kanzlei-Assistent): Gutachtenstil, exakte Normverweise, Export als DOCX/PDF
+**B2C** (Verbraucher): Verständliche Sprache, Ampel-System (Risikobewertung), Kanzlei-Vermittlung
 
+## Setup
 
-**This information is only for educationla purpose and we are not responsible for any kind of illegal activity done by this tool.**
+```bash
+# 1. Dependencies installieren
+npm install
 
-Joining Telegram 
+# 2. Environment variables konfigurieren
+cp .env.example .env
+# API-Keys eintragen (Anthropic, Voyage, Pinecone, Clerk, Stripe)
 
-Channel:- https://t.me/OnlineHacking
+# 3. Gesetzestexte embedden
+mkdir -p data/laws
+# Gesetzestexte von gesetze-im-internet.de herunterladen
+npm run embed
 
-Group:- https://t.me/OnlineHacking0
+# 4. Entwicklungsserver starten
+npm run dev
+```
 
-                                              Inspired By github.com/OnlineHacking
+## Routen
 
-#  support me 
+| Route | Beschreibung |
+|-------|-------------|
+| `/` | Landing Page |
+| `/b2b/dashboard` | Kanzlei-Dashboard (Chat-Interface) |
+| `/b2b/gutachten` | Gutachten-Verwaltung |
+| `/b2c` | Verbraucher-Startseite |
+| `/b2c/wizard` | Geführte Rechtsanfrage |
+| `/api/chat` | Chat-API (RAG + Claude) |
 
-<a href="https://t.me/OnlineHacking"><img src="https://img.shields.io/badge/telegram-Ms.Suman || OnlineHacking-blue.svg">
+## Pricing
+
+| Plan | Preis | Queries |
+|------|-------|---------|
+| B2B Solo | 99 EUR/Mo | 50 |
+| B2B Standard | 249 EUR/Mo | 200 |
+| B2B Kanzlei | 499 EUR/Mo | Unlimited (5 Seats) |
+| B2C Basis | 19 EUR/Mo | 10 |
+| B2C Pro | 39 EUR/Mo | 30 |
+
+## RDG-Compliance
+
+- **B2B**: Software-Tool für zugelassene Rechtsanwälte (kein RDG-Problem)
+- **B2C**: Allgemeine Rechtsinformation (Modell A) + Kanzlei-Partnership (Modell B)
+- Pflicht-Disclaimer auf allen B2C-Seiten
+
+---
+
+*§ Paragraf.ai — Recht für alle.*
